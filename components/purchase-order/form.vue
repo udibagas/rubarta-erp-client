@@ -782,7 +782,7 @@ const openForm = (data = {}) => {
     termOfPayment: data.termOfPayment || "30 Days",
     termOfDelivery: data.termOfDelivery || "FOB",
     paymentMethod: data.paymentMethod || "Bank Transfer",
-    deliveryMethod: data.deliveryMethod || "Freight",
+    deliveryMethod: data.deliveryMethod || "",
     partialShipment: data.partialShipment || false,
     applyVat: data.applyVat ?? true,
     referenceNumber: data.referenceNumber || "",
