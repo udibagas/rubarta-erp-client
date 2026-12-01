@@ -679,7 +679,7 @@ const defaultValue = {
   termOfPayment: "30 Days",
   termOfDelivery: "FOB",
   paymentMethod: "Bank Transfer",
-  deliveryMethod: "Freight",
+  deliveryMethod: "",
   partialShipment: false,
   applyVat: true,
   referenceNumber: "",
