@@ -1,7 +1,7 @@
 export const deliveryMethods = [
-  { value: "All Sea", label: "All Sea" },
-  { value: "Courier", label: "Courier" },
-  { value: "Express", label: "Express" },
+  { value: "Sea Freight", label: "Sea Freight" },
+  { value: "Air Freight", label: "Air Freight" },
+  { value: "Air Express ( Hand Carry )", label: "Air Express ( Hand Carry )" },
   { value: "Pickup", label: "Pickup" },
-  { value: "Freight", label: "Freight" },
+  { value: "Land", label: "Land" },
 ];
