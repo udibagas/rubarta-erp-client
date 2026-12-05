@@ -367,10 +367,12 @@
           v-loading="isImporting"
           border
           :row-class-name="
-            ({ rowIndex }) =>
-              errors.items?.some((e) => Number(e.property) === rowIndex)
+            ({ rowIndex }) => {
+              if (!Array.isArray(errors.items)) return '';
+              return errors.items.some((e) => Number(e.property) === rowIndex)
                 ? 'bg-red-100!'
-                : ''
+                : '';
+            }
           "
         >
           <el-table-column
@@ -742,17 +744,19 @@ const openForm = (data = {}) => {
     contactPerson: data.contactPerson || "",
     contactPhone: data.contactPhone || "",
     contactEmail: data.contactEmail || "",
-    items: data.items || [
-      {
-        partNumber: "",
-        name: "",
-        model: "",
-        description: "",
-        moq: 0,
-        quantity: 1,
-        unitPrice: 0,
-      },
-    ],
+    items: data.items
+      ? JSON.parse(JSON.stringify(data.items))
+      : [
+          {
+            partNumber: "",
+            name: "",
+            model: "",
+            description: "",
+            moq: 0,
+            quantity: 1,
+            unitPrice: 0,
+          },
+        ],
   };
 
   // Set valid until to 30 days from now if new quotation
