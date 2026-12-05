@@ -28,10 +28,10 @@
 
             <el-form-item label="Validity" :error="errors.validity">
               <el-input-number
+                controls-position="right"
                 placeholder="e.g., 30 days"
                 v-model="form.validity"
                 class="w-full!"
-                :controls="false"
                 @change="
                   (v) =>
                     (form.validUntil = dayjs(form.date || undefined)
@@ -315,7 +315,7 @@
             <span class="font-semibold">
               QUOTATION ITEMS ({{ form.items.length }})
             </span>
-            <div>
+            <div class="flex gap-2">
               <el-button
                 type="success"
                 link
@@ -330,6 +330,7 @@
                 :icon="ElIconDelete"
                 link
                 type="danger"
+                class="ml-0!"
                 @click="
                   () => {
                     form.items = [];
@@ -346,6 +347,13 @@
                 accept=".xlsx,.xls"
                 class="hidden"
                 @change="handleImportItems"
+              />
+
+              <el-input
+                :prefix-icon="ElIconSearch"
+                v-model="search"
+                placeholder="Search Part Number"
+                clearable
               />
             </div>
           </div>
@@ -417,7 +425,9 @@
 
           <el-table-column label="MOQ" width="120" align="center">
             <template #default="{ row }">
-              <el-input
+              <el-input-number
+                :min="0"
+                controls-position="right"
                 v-model="row.moq"
                 style="width: 100%"
                 class="font-mono"
@@ -436,7 +446,9 @@
 
           <el-table-column label="Quantity" width="120" align="center">
             <template #default="{ row }">
-              <el-input
+              <el-input-number
+                :min="1"
+                controls-position="right"
                 v-model="row.quantity"
                 style="width: 100%"
                 @change="calculateTotals"
@@ -502,6 +514,17 @@
             </template>
           </el-table-column>
         </el-table>
+
+        <div class="p-2">
+          <el-button
+            class="w-full"
+            dashed
+            @click="addItem()"
+            :icon="ElIconPlus"
+          >
+            ADD ITEM
+          </el-button>
+        </div>
 
         <div
           v-if="form.items.length > pageSize"
@@ -631,7 +654,7 @@ const defaultValue = {
 
 // Local state
 const show = ref(false);
-
+const search = ref("");
 const form = ref({ ...defaultValue });
 const errors = ref({});
 const isSaving = ref(false);
@@ -787,11 +810,19 @@ const currentPage = ref(1);
 
 const pagedItems = computed(() => {
   const start = (currentPage.value - 1) * pageSize;
-  return form.value.items.slice(start, start + pageSize);
+  return form.value.items
+    .filter((item) => item.partNumber.includes(search.value))
+    .slice(start, start + pageSize);
 });
 
 function lastPage() {
-  return Math.max(1, Math.ceil(form.value.items.length / pageSize));
+  return Math.max(
+    1,
+    Math.ceil(
+      form.value.items.filter((item) => item.partNumber.includes(search.value))
+        .length / pageSize,
+    ),
+  );
 }
 
 function addItem() {
