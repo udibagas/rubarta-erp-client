@@ -391,6 +391,18 @@
               </span>
             </template>
           </el-table-column>
+
+          <el-table-column width="80" align="center">
+            <template #default="{ row }">
+              <el-button
+                tabindex="-1"
+                type="danger"
+                :icon="ElIconDelete"
+                @click="removeItem(row)"
+                link
+              />
+            </template>
+          </el-table-column>
         </el-table>
 
         <div
@@ -746,7 +758,7 @@ const openForm = async (data = {}) => {
     contactPerson: data.contactPerson || "",
     contactPhone: data.contactPhone || "",
     contactEmail: data.contactEmail || "",
-    items: data.items || [],
+    items: data.items ? JSON.parse(JSON.stringify(data.items)) : [],
     bank: {
       name: data.bank?.name || "",
       branch: data.bank?.branch || "",
@@ -760,6 +772,16 @@ const openForm = async (data = {}) => {
   currentPage.value = 1;
   calculateTotals();
 };
+
+function removeItem(row) {
+  const index = form.value.items.indexOf(row);
+  if (index === -1) return;
+  form.value.items.splice(index, 1);
+  if (currentPage.value > lastPage()) {
+    currentPage.value = lastPage();
+  }
+  calculateTotals();
+}
 
 const closeForm = () => {
   show.value = false;
