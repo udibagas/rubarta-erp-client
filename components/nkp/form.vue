@@ -600,7 +600,7 @@ function fetchGoodsReceipts(supplierId) {
           referenceNumber
           purchaseOrderId
           supportingDocument
-          GoodsReceiptItems {
+          items {
             partNumber
             description
             quantityReceived
@@ -654,9 +654,7 @@ function handleGoodsReceiptChange(goodsReceiptId) {
 
   form.value.NkpItem = items
     .map((i) => {
-      const grItem = gr.GoodsReceiptItems.find(
-        (item) => item.partNumber == i.partNumber,
-      );
+      const grItem = gr.items.find((item) => item.partNumber == i.partNumber);
 
       return {
         date: gr.date,

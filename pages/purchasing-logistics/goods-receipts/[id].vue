@@ -144,7 +144,7 @@ const menus = computed(() => [
 function editGoodsReceipt() {
   const formData = {
     ...goodsReceipt.value,
-    items: [...(goodsReceipt.value.GoodsReceiptItems || [])],
+    items: goodsReceipt.value.items || [],
   };
 
   goodsReceiptFormRef.value?.openForm(formData);

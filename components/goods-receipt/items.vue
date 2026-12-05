@@ -94,13 +94,13 @@
   </el-table>
 
   <div
-    v-if="goodsReceipt.GoodsReceiptItems.length > pageSize"
+    v-if="goodsReceipt.items.length > pageSize"
     class="flex justify-end p-3 my-2"
   >
     <el-pagination
       v-model:current-page="currentPage"
       :page-size="pageSize"
-      :total="goodsReceipt.GoodsReceiptItems.length"
+      :total="goodsReceipt.items.length"
       layout="prev, pager, next, total"
       background
       size="small"
@@ -121,18 +121,18 @@ const currentPage = ref(1);
 
 const pagedItems = computed(() => {
   const start = (currentPage.value - 1) * pageSize;
-  return goodsReceipt.GoodsReceiptItems.slice(start, start + pageSize);
+  return goodsReceipt.items.slice(start, start + pageSize);
 });
 
 const totalOrdered = computed(() => {
-  return goodsReceipt.GoodsReceiptItems.reduce(
+  return goodsReceipt.items.reduce(
     (sum, item) => sum + (item.quantityOrder || 0),
     0,
   );
 });
 
 const totalReceived = computed(() => {
-  return goodsReceipt.GoodsReceiptItems.reduce(
+  return goodsReceipt.items.reduce(
     (sum, item) => sum + (item.quantityReceived || 0),
     0,
   );

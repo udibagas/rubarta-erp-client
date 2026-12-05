@@ -67,11 +67,11 @@ const props = defineProps({
 });
 
 const totalItems = computed(() => {
-  if (!props.goodsReceipt || !props.goodsReceipt.GoodsReceiptItems) {
+  if (!props.goodsReceipt || !props.goodsReceipt.items) {
     return 0;
   }
 
-  return props.goodsReceipt.GoodsReceiptItems.reduce((sum, item) => {
+  return props.goodsReceipt.items.reduce((sum, item) => {
     return sum + (item.quantityReceived || 0);
   }, 0);
 });

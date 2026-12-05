@@ -47,14 +47,14 @@
 
     <el-table-column
       label="Items"
-      prop="_count.GoodsReceiptItems"
+      prop="_count.items"
       width="80"
       align="center"
       header-align="center"
     >
       <template #default="{ row }">
         <el-tag class="font-mono" size="small" effect="plain" type="info">
-          {{ toDecimal(row._count.GoodsReceiptItems) }}
+          {{ toDecimal(row._count.items) }}
         </el-tag>
       </template>
     </el-table-column>

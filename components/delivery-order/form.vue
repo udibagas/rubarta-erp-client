@@ -447,7 +447,7 @@ async function getGrBySoId(salesOrderId) {
           id
           number
         }
-        GoodsReceiptItems {
+        items {
           partNumber
           partNumberSupplier
           description
@@ -569,7 +569,7 @@ function loadItemFromGoodsReceipt(goodsReceiptId) {
   const goodsReceipt = goodsReceipts.value.find((g) => g.id === goodsReceiptId);
   if (!goodsReceipt) return;
 
-  const grItems = goodsReceipt.GoodsReceiptItems;
+  const grItems = goodsReceipt.items;
 
   form.value.items = [...form.value.items]
     .filter((item) =>
