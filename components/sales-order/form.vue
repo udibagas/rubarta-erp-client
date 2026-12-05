@@ -415,6 +415,13 @@
                 class="hidden"
                 @change="handleImportItemsFromPo"
               />
+
+              <el-input
+                :prefix-icon="ElIconSearch"
+                v-model="search"
+                placeholder="Search Part Number"
+                clearable
+              />
             </div>
           </div>
         </template>
@@ -481,7 +488,9 @@
 
           <el-table-column label="Quantity" width="120" align="center">
             <template #default="{ row }">
-              <el-input
+              <el-input-number
+                :min="1"
+                controls-position="right"
                 v-model="row.quantity"
                 style="width: 100%"
                 @change="calculateTotals"
@@ -547,6 +556,17 @@
             </template>
           </el-table-column>
         </el-table>
+
+        <div class="p-2">
+          <el-button
+            class="w-full"
+            dashed
+            @click="addItem()"
+            :icon="ElIconPlus"
+          >
+            ADD ITEM
+          </el-button>
+        </div>
 
         <div
           v-if="form.items.length > pageSize"
@@ -679,7 +699,7 @@ const defaultValue = {
 
 // Local state
 const show = ref(false);
-
+const search = ref("");
 const form = ref({ ...defaultValue });
 const errors = ref({});
 const isSaving = ref(false);
@@ -782,14 +802,16 @@ const openForm = (data = {}) => {
     contactPerson: data.contactPerson || "",
     contactPhone: data.contactPhone || "",
     contactEmail: data.contactEmail || "",
-    items: data.items || [
-      {
-        partNumber: "",
-        description: "",
-        quantity: 1,
-        unitPrice: 0,
-      },
-    ],
+    items: data.items
+      ? JSON.parse(JSON.stringify(data.items))
+      : [
+          {
+            partNumber: "",
+            description: "",
+            quantity: 1,
+            unitPrice: 0,
+          },
+        ],
   };
 
   errors.value = {};
@@ -840,11 +862,19 @@ const currentPage = ref(1);
 
 const pagedItems = computed(() => {
   const start = (currentPage.value - 1) * pageSize;
-  return form.value.items.slice(start, start + pageSize);
+  return form.value.items
+    .filter((item) => item.partNumber.includes(search.value))
+    .slice(start, start + pageSize);
 });
 
 function lastPage() {
-  return Math.max(1, Math.ceil(form.value.items.length / pageSize));
+  return Math.max(
+    1,
+    Math.ceil(
+      form.value.items.filter((item) => item.partNumber.includes(search.value))
+        .length / pageSize,
+    ),
+  );
 }
 
 function addItem() {

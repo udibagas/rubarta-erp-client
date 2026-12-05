@@ -367,12 +367,11 @@
           v-loading="isImporting"
           border
           :row-class-name="
-            ({ rowIndex }) => {
-              if (!Array.isArray(errors.items)) return '';
-              return errors.items.some((e) => Number(e.property) === rowIndex)
+            ({ rowIndex }) =>
+              Array.isArray(errors.items) &&
+              errors.items.some((e) => Number(e.property) === rowIndex)
                 ? 'bg-red-100!'
-                : '';
-            }
+                : ''
           "
         >
           <el-table-column
