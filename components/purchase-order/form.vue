@@ -787,14 +787,16 @@ const openForm = (data = {}) => {
     applyVat: data.applyVat ?? true,
     referenceNumber: data.referenceNumber || "",
     supplierAddress: data.supplierAddress || "",
-    items: data.items || [
-      {
-        partNumber: "",
-        description: "",
-        quantity: 1,
-        unitPrice: 0,
-      },
-    ],
+    items: data.items
+      ? JSON.parse(JSON.stringify(data.items))
+      : [
+          {
+            partNumber: "",
+            description: "",
+            quantity: 1,
+            unitPrice: 0,
+          },
+        ],
   };
 
   errors.value = {};
