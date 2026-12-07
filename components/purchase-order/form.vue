@@ -467,7 +467,8 @@
 
           <el-table-column label="Quantity" width="120" align="center">
             <template #default="{ row }">
-              <el-input
+              <el-input-number
+                controls-position="right"
                 v-model="row.quantity"
                 style="width: 100%"
                 @change="calculateTotals"
