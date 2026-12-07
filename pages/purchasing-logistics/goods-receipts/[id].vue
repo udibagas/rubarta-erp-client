@@ -117,7 +117,7 @@ const menus = computed(() => [
     action: markAsConfirmed,
     icon: ElIconCircleCheck,
     class: "text-success!",
-    visible: goodsReceipt.value?.status === "Draft",
+    visible: goodsReceipt.value?.status.toLowerCase() === "draft",
   },
   {
     label: "Print PDF",
@@ -129,7 +129,7 @@ const menus = computed(() => [
     label: "Edit",
     action: editGoodsReceipt,
     icon: ElIconEdit,
-    visible: goodsReceipt.value?.status === "Draft",
+    visible: goodsReceipt.value?.status.toLowerCase() === "draft",
   },
   {
     label: "Delete",
@@ -137,7 +137,7 @@ const menus = computed(() => [
     action: deleteGoodsReceipt,
     icon: ElIconDelete,
     class: "text-error!",
-    visible: goodsReceipt.value?.status === "Draft",
+    visible: goodsReceipt.value?.status.toLowerCase() === "draft",
   },
 ]);
 
