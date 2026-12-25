@@ -312,13 +312,22 @@ function show(id) {
 }
 
 async function handleExport(format) {
-  const params = {
-    ...filters.value,
-    companyId: companyId.value,
-    action: "report",
-  };
+  const params = new URLSearchParams();
+  params.append("action", "report");
+  params.append("companyId", companyId.value);
 
-  const query = new URLSearchParams(params).toString();
+  if (keyword.value) params.append("keyword", keyword.value);
+
+  if (filters.value.paymentType) {
+    params.append("paymentType", filters.value.paymentType);
+  }
+
+  if (filters.value.dateRange?.length === 2) {
+    params.append("dateRange[0]", filters.value.dateRange[0]);
+    params.append("dateRange[1]", filters.value.dateRange[1]);
+  }
+
+  const query = params.toString();
 
   return window.open(
     new URL(`${config.public.apiBase}/api/nkp/download/${format}?${query}`),
