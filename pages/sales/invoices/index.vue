@@ -271,8 +271,10 @@ const handleExport = (format) => {
   if (filters.value.customerId)
     params.append("customerId", filters.value.customerId);
   if (filters.value.status) params.append("status", filters.value.status);
-  if (filters.value.dateRange)
-    params.append("dateRange", filters.value.dateRange);
+  if (filters.value.dateRange?.length === 2) {
+    params.append("dateRange[0]", filters.value.dateRange[0]);
+    params.append("dateRange[1]", filters.value.dateRange[1]);
+  }
 
   const url = `${config.public.apiBase}/api/invoices/export/${format}?${params.toString()}`;
   window.open(url, "_blank");
